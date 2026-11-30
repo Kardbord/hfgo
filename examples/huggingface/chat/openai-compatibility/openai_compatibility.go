@@ -23,7 +23,7 @@ const Model = "openrouter/free"
 //
 // Note that "OpenAI-compatible" only guarantees the same request/response
 // structure, not the same semantics. For example, Hugging Face-specific
-// suffixes (e.g. ':novita' in deepseek-ai/DeepSeek-R1:novita) may be
+// suffixes (e.g. ':novita' in deepseek-ai/DeepSeek-V4.1-Flash:novita) may be
 // rejected or misinterpreted by other compatible APIs.
 //
 // Also note that this example reads a different environment variable than

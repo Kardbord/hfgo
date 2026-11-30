@@ -16,7 +16,7 @@ import (
 	"github.com/Kardbord/hfgo/v4/hftypes"
 )
 
-const Model = "deepseek-ai/DeepSeek-R1"
+const Model = "deepseek-ai/DeepSeek-V4.1-Flash"
 
 func main() {
 	chatClient := NewChatClient(
