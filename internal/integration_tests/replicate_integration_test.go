@@ -32,8 +32,6 @@ func newReplicateProvider(t *testing.T) hfproviders.Provider {
 	return provider
 }
 
-const ()
-
 // TestGenerateImage_ReplicateLiveAPI tests a basic text-to-image request
 // against the live HF API using the Replicate provider.
 // This test requires the HF_TOKEN environment variable to be set.

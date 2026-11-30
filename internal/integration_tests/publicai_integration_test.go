@@ -33,6 +33,10 @@ func newPublicAIClient(ctx context.Context) hfgo.Client {
 // Public AI through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_PublicAILiveAPI(t *testing.T) {
+	t.Skip("skipped until Public AI serves models through the Hugging Face " +
+		"router again; Public AI left the router during the OpenRouter " +
+		"migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -72,6 +76,10 @@ func TestChatCompletion_PublicAILiveAPI(t *testing.T) {
 // routed to Public AI through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_PublicAIStreamingLiveAPI(t *testing.T) {
+	t.Skip("skipped until Public AI serves models through the Hugging Face " +
+		"router again; Public AI left the router during the OpenRouter " +
+		"migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -126,6 +134,10 @@ func TestChatCompletion_PublicAIStreamingLiveAPI(t *testing.T) {
 // conversation routed to Public AI through the live HF API. This test requires
 // the HF_TOKEN environment variable to be set.
 func TestChatCompletion_PublicAIMultiMessageLiveAPI(t *testing.T) {
+	t.Skip("skipped until Public AI serves models through the Hugging Face " +
+		"router again; Public AI left the router during the OpenRouter " +
+		"migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)

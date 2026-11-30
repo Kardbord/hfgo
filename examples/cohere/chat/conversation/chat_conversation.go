@@ -17,7 +17,7 @@ import (
 	"github.com/Kardbord/hfgo/v4/hftypes"
 )
 
-const Model = "CohereLabs/tiny-aya-global"
+const Model = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 
 func main() {
 	chatClient := NewChatClient(

@@ -48,7 +48,7 @@ import (
 func main() {
 	client := hfgo.NewClient(
 		hfopts.WithToken(os.Getenv("HF_TOKEN")),
-		hfopts.WithModel("deepseek-ai/DeepSeek-R1"),
+		hfopts.WithModel("deepseek-ai/DeepSeek-V4.1-Flash"),
 	)
 
 	response, err := client.Chat(context.Background(), hftypes.ChatRequest{

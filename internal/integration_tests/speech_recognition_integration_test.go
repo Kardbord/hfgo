@@ -52,7 +52,10 @@ func TestRecognizeSpeech_LiveAPI(t *testing.T) {
 
 	const model = "openai/whisper-large-v3"
 
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	// whisper-large-v3 on hf-inference can take over a minute to warm up
+	// from a cold start, so allow more headroom than the default 60s used
+	// elsewhere in this suite.
+	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 	defer cancel()
 
 	client := hfgo.NewClient(

@@ -33,6 +33,10 @@ func newNovitaClient(ctx context.Context) hfgo.Client {
 // Novita through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_NovitaLiveAPI(t *testing.T) {
+	t.Skip("skipped until Novita serves models through the Hugging Face router " +
+		"again; Novita left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -72,6 +76,10 @@ func TestChatCompletion_NovitaLiveAPI(t *testing.T) {
 // routed to Novita through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_NovitaStreamingLiveAPI(t *testing.T) {
+	t.Skip("skipped until Novita serves models through the Hugging Face router " +
+		"again; Novita left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -126,6 +134,10 @@ func TestChatCompletion_NovitaStreamingLiveAPI(t *testing.T) {
 // routed to Novita through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_NovitaMultiMessageLiveAPI(t *testing.T) {
+	t.Skip("skipped until Novita serves models through the Hugging Face router " +
+		"again; Novita left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)

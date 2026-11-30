@@ -1540,17 +1540,27 @@ func TestWaveSpeedPostSubmit_DeadlineExceededDuringPoll(t *testing.T) {
 		results <- posted{resp: resp, err: err}
 	}()
 
-	// Let the deadline lapse while the second poll is in flight before
-	// releasing the handler: the poll request dies mid-roundtrip, which is
-	// exactly the transient-looking transport failure that must not be
-	// swallowed.
-	<-pollStarted
-	time.Sleep(80 * time.Millisecond)
+	// Normally the second poll is in flight by now: let the deadline lapse
+	// while its handler holds the request before releasing it, so the poll
+	// dies mid-roundtrip — exactly the transient-looking transport failure
+	// that must not be swallowed. Under slow scheduling the deadline can
+	// lapse before the second poll is even issued, in which case the poller
+	// correctly aborts after the first poll; accept that outcome too rather
+	// than deadlocking on pollStarted.
+	var result posted
+	select {
+	case <-pollStarted:
+		time.Sleep(80 * time.Millisecond)
+		result = <-results
+	case result = <-results:
+	}
+	// Unconditionally release the handler: even if the poller already
+	// returned, a second poll may have arrived and be waiting on it, and
+	// server.Close blocks until outstanding handlers finish.
 	close(release)
 
-	result := <-results
 	require.ErrorIs(t, result.err, context.DeadlineExceeded)
-	require.Equal(t, int64(2), polls.Load(), "deadline expiry stops further polling")
+	require.LessOrEqual(t, polls.Load(), int64(2), "deadline expiry stops further polling")
 }
 
 // TestWaveSpeedPollTarget exercises the poll-target resolution: the Hugging

@@ -22,7 +22,7 @@ func main() {
 	// Create a new client with your API token and desired model
 	client := hfgo.NewClient(
 		hfopts.WithToken(token),
-		hfopts.WithModel("deepseek-ai/DeepSeek-R1"),
+		hfopts.WithModel("deepseek-ai/DeepSeek-V4.1-Flash"),
 	)
 
 	// Create a chat request with a simple message

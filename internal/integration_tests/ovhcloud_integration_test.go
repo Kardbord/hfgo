@@ -33,6 +33,10 @@ func newOVHcloudClient(ctx context.Context) hfgo.Client {
 // OVHcloud through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_OVHcloudLiveAPI(t *testing.T) {
+	t.Skip("skipped until OVHcloud serves models through the Hugging Face router " +
+		"again; OVHcloud left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -72,6 +76,10 @@ func TestChatCompletion_OVHcloudLiveAPI(t *testing.T) {
 // routed to OVHcloud through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_OVHcloudStreamingLiveAPI(t *testing.T) {
+	t.Skip("skipped until OVHcloud serves models through the Hugging Face router " +
+		"again; OVHcloud left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -126,6 +134,10 @@ func TestChatCompletion_OVHcloudStreamingLiveAPI(t *testing.T) {
 // conversation routed to OVHcloud through the live HF API. This test requires
 // the HF_TOKEN environment variable to be set.
 func TestChatCompletion_OVHcloudMultiMessageLiveAPI(t *testing.T) {
+	t.Skip("skipped until OVHcloud serves models through the Hugging Face router " +
+		"again; OVHcloud left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)

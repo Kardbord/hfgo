@@ -48,7 +48,7 @@ func TestChatCompletion_DeepInfraLiveAPI(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
-	client := newDeepInfraClient(t, ctx, "openai/gpt-oss-120b")
+	client := newDeepInfraClient(t, ctx, "deepseek-ai/DeepSeek-V4.1-Flash")
 
 	const text = "Say hello in one sentence."
 	resp := testutils.RetryTransient(ctx, t, func() (hftypes.ChatResponse, error) {
@@ -86,7 +86,7 @@ func TestChatCompletion_DeepInfraStreamingLiveAPI(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
-	client := newDeepInfraClient(t, ctx, "openai/gpt-oss-120b")
+	client := newDeepInfraClient(t, ctx, "deepseek-ai/DeepSeek-V4.1-Flash")
 
 	text := "Say hello in one sentence."
 	stream := testutils.RetryTransient(ctx, t, func() (*hftypes.ChatStream, error) {

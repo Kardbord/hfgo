@@ -24,7 +24,7 @@ func TestChatCompletion_LiveAPI(t *testing.T) {
 	require.NotEmpty(t, apiToken, "HF_TOKEN must be set")
 
 	// Use a model known to be available on HF Inference API
-	const model = "deepseek-ai/DeepSeek-R1"
+	const model = "deepseek-ai/DeepSeek-V4.1-Flash"
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
@@ -78,7 +78,7 @@ func TestChatCompletion_StreamingLiveAPI(t *testing.T) {
 	require.NotEmpty(t, apiToken, "HF_TOKEN must be set")
 
 	// Use a model known to be available on HF Inference API
-	const model = "deepseek-ai/DeepSeek-R1"
+	const model = "deepseek-ai/DeepSeek-V4.1-Flash"
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
@@ -139,7 +139,7 @@ func TestChatCompletion_MultiMessageLiveAPI(t *testing.T) {
 	require.NotEmpty(t, apiToken, "HF_TOKEN must be set")
 
 	// Use a model known to be available on HF Inference API
-	const model = "deepseek-ai/DeepSeek-R1"
+	const model = "deepseek-ai/DeepSeek-V4.1-Flash"
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()

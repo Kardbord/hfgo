@@ -33,6 +33,10 @@ func newZAIClient(ctx context.Context) hfgo.Client {
 // through the live HF API. This test requires the HF_TOKEN environment
 // variable to be set.
 func TestChatCompletion_ZAILiveAPI(t *testing.T) {
+	t.Skip("skipped until Z.ai serves models through the Hugging Face router " +
+		"again; Z.ai left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -72,6 +76,10 @@ func TestChatCompletion_ZAILiveAPI(t *testing.T) {
 // routed to Z.ai through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_ZAIStreamingLiveAPI(t *testing.T) {
+	t.Skip("skipped until Z.ai serves models through the Hugging Face router " +
+		"again; Z.ai left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -126,6 +134,10 @@ func TestChatCompletion_ZAIStreamingLiveAPI(t *testing.T) {
 // routed to Z.ai through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_ZAIMultiMessageLiveAPI(t *testing.T) {
+	t.Skip("skipped until Z.ai serves models through the Hugging Face router " +
+		"again; Z.ai left the router during the OpenRouter migration " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
