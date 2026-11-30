@@ -24,7 +24,7 @@ import (
 func newCohereClient(ctx context.Context) hfgo.Client {
 	return hfgo.NewClient(
 		hfopts.WithToken(os.Getenv("HF_TOKEN")),
-		hfopts.WithModel("CohereLabs/tiny-aya-global"),
+		hfopts.WithModel("deepseek-ai/DeepSeek-V4.1-Flash-1017"),
 		hfopts.WithProvider(hfproviders.NewCohereProvider()),
 	)
 }

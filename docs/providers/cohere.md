@@ -5,7 +5,7 @@ Hugging Face router. Cohere serves OpenAI-compatible chat completion for both
 conversational LLMs and vision-language models, so the provider reuses the
 default Hugging Face chat endpoint and codecs and changes only the routing: the
 router receives the model ID with the `:cohere` suffix appended (e.g.
-`CohereLabs/tiny-aya-global:cohere`).
+`deepseek-ai/DeepSeek-V4.1-Flash-1017:cohere`).
 
 This page covers only what is specific to Cohere; the provider layer's design
 is documented in
@@ -39,7 +39,7 @@ model already carries an explicit suffix, so
 ```go
 client := hfgo.NewClient(
 	hfopts.WithToken(os.Getenv("HF_TOKEN")),
-	hfopts.WithModel("CohereLabs/tiny-aya-global"),
+	hfopts.WithModel("deepseek-ai/DeepSeek-V4.1-Flash-1017"),
 	hfopts.WithProvider(hfproviders.NewCohereProvider()),
 )
 
@@ -53,7 +53,7 @@ response, err := client.Chat(context.Background(), hftypes.ChatRequest{
 })
 ```
 
-sends `"model": "CohereLabs/tiny-aya-global:cohere"` on the wire.
+sends `"model": "deepseek-ai/DeepSeek-V4.1-Flash-1017:cohere"` on the wire.
 
 The `:cohere` suffix is a provider pin, not a preference: the router routes
 to Cohere deterministically. Hugging Face's automatic failover — which
@@ -64,7 +64,7 @@ the model or task, the router returns an error such as
 on another provider.
 
 A request model that already carries a suffix is passed through as-is, which
-opts out of the pin. Pass e.g. `CohereLabs/tiny-aya-global:preferred` as the
+opts out of the pin. Pass e.g. `deepseek-ai/DeepSeek-V4.1-Flash-1017:preferred` as the
 request model to let the router select (and fail over between) providers
 instead. See the
 [Inference Providers docs](https://huggingface.co/docs/inference-providers/main/en/index)

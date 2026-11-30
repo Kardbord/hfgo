@@ -23,7 +23,7 @@ func main() {
 	// Create a new client with your API token and desired model
 	client := hfgo.NewClient(
 		hfopts.WithToken(token),
-		hfopts.WithModel("CohereLabs/tiny-aya-global"),
+		hfopts.WithModel("deepseek-ai/DeepSeek-V4.1-Flash-1017"),
 		hfopts.WithProvider(hfproviders.NewCohereProvider()),
 	)
 
