@@ -1,6 +1,4 @@
----
 name: Lint
-
 on:
   push:
     branches:
@@ -13,10 +11,8 @@ on:
   schedule:
     - cron: "25 6 * * 1"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   lint:
     name: Lint
@@ -24,13 +20,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Set up Go
         uses: ./.github/actions/setup-go
-
       - name: Vet
         run: go vet -v ./...
-
       - name: Check go.mod and go.sum are tidy
         run: |
           go mod tidy
@@ -38,13 +31,10 @@ jobs:
             echo "::error::go.mod or go.sum needs tidying. Run 'go mod tidy' locally and commit the result."
             exit 1
           fi
-
       - name: golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: latest
-          cache: true
-
       - name: govulncheck
         uses: golang/govulncheck-action@032d45514ae346b1db93c04b0c90b841c370344f # v1.1.0
         with:
