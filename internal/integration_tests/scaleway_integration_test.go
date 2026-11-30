@@ -41,6 +41,10 @@ func newScalewayClient(t *testing.T, ctx context.Context, model string) hfgo.Cli
 // Scaleway through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_ScalewayLiveAPI(t *testing.T) {
+	t.Skip("skipped until Scaleway's model catalog returns valid provider " +
+		"mappings on the Hub; Scaleway chat and embedding support broke " +
+		"during the OpenRouter migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -79,6 +83,10 @@ func TestChatCompletion_ScalewayLiveAPI(t *testing.T) {
 // extraction request routed to Scaleway through the live HF API. This test
 // requires the HF_TOKEN environment variable to be set.
 func TestFeatureExtractionPooled_ScalewayLiveAPI(t *testing.T) {
+	t.Skip("skipped until Scaleway's model catalog returns valid provider " +
+		"mappings on the Hub; Scaleway chat and embedding support broke " +
+		"during the OpenRouter migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -106,6 +114,10 @@ func TestFeatureExtractionPooled_ScalewayLiveAPI(t *testing.T) {
 // feature extraction routed to Scaleway through the live HF API. This test
 // requires the HF_TOKEN environment variable to be set.
 func TestFeatureExtractionPooledBatch_ScalewayLiveAPI(t *testing.T) {
+	t.Skip("skipped until Scaleway's model catalog returns valid provider " +
+		"mappings on the Hub; Scaleway chat and embedding support broke " +
+		"during the OpenRouter migration (see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
