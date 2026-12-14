@@ -9,6 +9,7 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"strings"
 	"unicode/utf8"
 
 	"github.com/Kardbord/hfgo/v4/hferrors"
@@ -387,6 +388,31 @@ func executeRequest(client *http.Client, req *http.Request) (*http.Response, err
 	return resp, nil
 }
 
+// containsTraversalSegment reports whether any slash-delimited element of p is
+// a parent ("..") or current (".") directory reference.
+func containsTraversalSegment(p string) bool {
+	for seg := range strings.SplitSeq(p, "/") {
+		if seg == ".." || seg == "." {
+			return true
+		}
+	}
+
+	return false
+}
+
+// joinRelPath appends the relative path rel onto an existing URL base path,
+// keeping the "/" separator when it is not already trailing.
+func joinRelPath(basePath, rel string) string {
+	if rel == "" {
+		return basePath
+	}
+	if basePath == "" || strings.HasSuffix(basePath, "/") {
+		return basePath + rel
+	}
+
+	return basePath + "/" + rel
+}
+
 // joinURL combines a base URL with a relative path while preserving query and fragment.
 func joinURL(baseURL, path string) (string, error) {
 	if path == "" {
@@ -407,30 +433,38 @@ func joinURL(baseURL, path string) (string, error) {
 			Err:     nil,
 		}
 	}
-	joined, err := url.JoinPath(baseURL, parsedPath.Path)
-	if err != nil {
+	// Reject parent-directory and current-directory elements so the joined
+	// path cannot escape the base URL. The stdlib path joiners clean such
+	// segments away rather than rejecting them, so a raw ".." would silently
+	// rewrite the effective request route.
+	if containsTraversalSegment(parsedPath.Path) {
 		return "", &hferrors.SDKError{
-			Kind: hferrors.SDKErrorKindConfiguration,
-			Message: fmt.Sprintf(
-				"failed to join base URL %q with path %q",
-				baseURL,
-				parsedPath.Path,
-			),
-			Err: err,
+			Kind:    hferrors.SDKErrorKindConfiguration,
+			Message: fmt.Sprintf("path must not contain traversal segments, got %q", path),
+			Err:     nil,
 		}
 	}
-	joinedURL, err := url.Parse(joined)
+
+	base, err := url.Parse(baseURL)
 	if err != nil {
 		return "", &hferrors.SDKError{
 			Kind:    hferrors.SDKErrorKindInternal,
-			Message: fmt.Sprintf("failed to parse joined URL %q", joined),
+			Message: fmt.Sprintf("failed to parse base URL %q", baseURL),
 			Err:     err,
 		}
 	}
-	joinedURL.RawQuery = parsedPath.RawQuery
-	joinedURL.Fragment = parsedPath.Fragment
+	// Append the relative path onto the base path, preserving the "/"
+	// separators (provider/model names are multi-segment). url.URL.String
+	// percent-escapes the path, so special characters can never alter the
+	// route, while the traversal segments rejected above keep it inside the
+	// base path. A query- or fragment-only path leaves the base path
+	// unchanged.
+	rel := strings.TrimPrefix(parsedPath.Path, "/")
+	base.Path = joinRelPath(base.Path, rel)
+	base.RawQuery = parsedPath.RawQuery
+	base.Fragment = parsedPath.Fragment
 
-	return joinedURL.String(), nil
+	return base.String(), nil
 }
 
 // DoBytes performs an HTTP request with a byte slice body.

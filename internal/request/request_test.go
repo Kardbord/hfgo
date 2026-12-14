@@ -666,6 +666,18 @@ func TestJoinURL(t *testing.T) {
 			path:    "https://evil.example.com/override",
 			wantErr: true,
 		},
+		{
+			name:    "rejects parent directory traversal",
+			baseURL: "https://example.com/api",
+			path:    "../../admin",
+			wantErr: true,
+		},
+		{
+			name:    "rejects current directory segment",
+			baseURL: "https://example.com/api",
+			path:    "v1/./chat",
+			wantErr: true,
+		},
 	}
 
 	for _, tt := range tests {
