@@ -63,7 +63,7 @@ jobs:
           echo "$CHANGED_FILES"
           CODE_CHANGES=$(echo "$CHANGED_FILES" | grep -v '^docs/' | grep -v '\.md$' | grep -v '^LICENSE$' | grep -v '^\.github/' | grep -v '^.pr_agent.toml$' || true)
           # Re-include this workflow file as a code change
-          if echo "$CHANGED_FILES" | grep -q -x '\.github/workflows/integration-tests\.yml'; then
+          if grep -q -x '\.github/workflows/integration-tests\.yml' <<< "$CHANGED_FILES"; then
             CODE_CHANGES=".github/workflows/integration-tests.yml"$'\n'"$CODE_CHANGES"
           fi
           if [ -z "$CODE_CHANGES" ]; then
