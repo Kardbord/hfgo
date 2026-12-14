@@ -36,6 +36,7 @@ func newReplicateProvider(t *testing.T) hfproviders.Provider {
 // against the live HF API using the Replicate provider.
 // This test requires the HF_TOKEN environment variable to be set.
 func TestGenerateImage_ReplicateLiveAPI(t *testing.T) {
+	t.Skip("skipped until Replicate hosts a model that supports the text-to-image task on huggingface")
 	apiToken := os.Getenv("HF_TOKEN")
 	require.NotEmpty(t, apiToken, "HF_TOKEN must be set")
 
