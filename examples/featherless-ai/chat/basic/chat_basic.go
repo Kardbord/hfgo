@@ -23,7 +23,7 @@ func main() {
 	// Create a new client with your API token and desired model
 	client := hfgo.NewClient(
 		hfopts.WithToken(token),
-		hfopts.WithModel("zai-org/GLM-5.3"),
+		hfopts.WithModel("zai-org/GLM-5.2"),
 		hfopts.WithProvider(hfproviders.NewFeatherlessAIProvider()),
 	)
 

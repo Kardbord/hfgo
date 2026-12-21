@@ -24,7 +24,7 @@ import (
 func newFeatherlessAIClient(ctx context.Context) hfgo.Client {
 	return hfgo.NewClient(
 		hfopts.WithToken(os.Getenv("HF_TOKEN")),
-		hfopts.WithModel("zai-org/GLM-5.3"),
+		hfopts.WithModel("zai-org/GLM-5.2"),
 		hfopts.WithProvider(hfproviders.NewFeatherlessAIProvider()),
 	)
 }

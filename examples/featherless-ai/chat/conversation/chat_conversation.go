@@ -17,7 +17,7 @@ import (
 	"github.com/Kardbord/hfgo/v4/hftypes"
 )
 
-const Model = "zai-org/GLM-5.3"
+const Model = "zai-org/GLM-5.2"
 
 func main() {
 	chatClient := NewChatClient(
