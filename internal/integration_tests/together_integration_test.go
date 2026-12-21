@@ -36,6 +36,10 @@ func newTogetherClient(t *testing.T, ctx context.Context, model string) hfgo.Cli
 // Together through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_TogetherLiveAPI(t *testing.T) {
+	t.Skip("skipped until Together serves models through the Hugging Face " +
+		"router again; no models currently route to the together provider " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -75,6 +79,10 @@ func TestChatCompletion_TogetherLiveAPI(t *testing.T) {
 // routed to Together through the live HF API. This test requires the HF_TOKEN
 // environment variable to be set.
 func TestChatCompletion_TogetherStreamingLiveAPI(t *testing.T) {
+	t.Skip("skipped until Together serves models through the Hugging Face " +
+		"router again; no models currently route to the together provider " +
+		"(see issue #282)")
+
 	require.NotEmpty(t, os.Getenv("HF_TOKEN"), "HF_TOKEN must be set")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
