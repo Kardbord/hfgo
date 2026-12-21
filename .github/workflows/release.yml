@@ -50,7 +50,7 @@ jobs:
       # workflows (including the checks the release PR must pass).
       # See https://github.com/googleapis/release-please-action#other-actions-on-release-please-prs
       - name: Run Release Please
-        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           token: ${{ secrets.HFGO_RELEASE_PLEASE_TOKEN }}
           config-file: ${{ steps.config.outputs.config-file }}
