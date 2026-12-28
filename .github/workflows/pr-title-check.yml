@@ -56,7 +56,7 @@ jobs:
 
       - name: Check for breaking API changes
         id: apidiff
-        uses: joelanford/go-apidiff@60c4206be8f84348ebda2a3e0c3ac9cb54b8f685 # v0.8.3
+        uses: joelanford/go-apidiff@54b22644b9d5108802af8e1f04bb4684f2ec9cdc # v0.8.4
         # go-apidiff exits non-zero when it detects a breaking (major) change.
         # Absorb that so the job continues and the next step decides the outcome.
         continue-on-error: true
